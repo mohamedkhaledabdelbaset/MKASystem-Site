@@ -3,186 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MKA System — Paint & Hardware Store Management Suite</title>
-<meta name="description" content="MKA System is a professional POS & inventory suite for shops: fast cashier, smart inventory, color mixing, warehouses, debts, invoices and reports — works offline on Windows.">
-<meta name="theme-color" content="#eaf6ff">
+<title>MKA System — Desktop POS & Store Management</title>
+<meta name="description" content="MKA System is a professional desktop POS and store management suite: cashier, inventory, warehouses, invoices, reports, and more. Works offline on Windows.">
+<meta name="theme-color" content="#f7f9fb">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MKA System — Paint & Hardware Store Management Suite">
-<meta property="og:description" content="Complete desktop POS for shops: cashier, inventory, color mixing, warehouses, invoices and reports. Free EXE download, Arabic/English.">
+<meta property="og:title" content="MKA System — Desktop POS & Store Management">
+<meta property="og:description" content="Professional desktop POS for shops: cashier, inventory, warehouses, invoices, and reports. Offline on Windows, Arabic and English.">
 <meta property="og:image" content="assets/page_17_dashboard.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eaf6ff; --bg2:#f6fbff; --card:rgba(255,255,255,.46); --card2:rgba(255,255,255,.68);
-  --line:rgba(12,74,110,.12); --text:#0b2a3f; --muted:#54748a;
-  --brand:#0891b2; --brand2:#67e8f9; --gold:#A88C67;
-  --grad:linear-gradient(135deg,#0891b2 0%,#67e8f9 100%);
-  --water:radial-gradient(120% 95% at 50% -30%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.5) 36%,rgba(255,255,255,0) 64%),
-          linear-gradient(180deg,#8bdcff 0%,#1493cf 44%,#075985 100%);
-  --glass-blur:blur(16px) saturate(150%);
-  --glass-shadow:0 16px 38px rgba(12,74,110,.10), inset 0 1px 0 rgba(255,255,255,.85);
-  --radius:18px;
+  --bg:#f7f9fb; --bg2:#ffffff; --card:#ffffff; --card2:#f8fafc;
+  --line:#e5e9ef; --text:#182230; --muted:#5d6b82;
+  --brand:#0b6bcb; --brand2:#0ea5a4; --gold:#A88C67;
+  --grad:linear-gradient(135deg,#0b6bcb 0%,#0ea5a4 100%);
+  --water:linear-gradient(180deg,#1677d9 0%,#0b6bcb 100%);
+  --glass-blur:none;
+  --glass-shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.04);
+  --radius:14px;
   color-scheme:light;
 }
 *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
 html{ scroll-behavior:smooth; }
 body{
-  font-family:"Segoe UI",system-ui,Tahoma,Arial,sans-serif;
-  background:
-    radial-gradient(1100px 700px at 88% -12%, rgba(56,189,248,.34), transparent 60%),
-    radial-gradient(900px 640px at -8% 18%, rgba(45,212,191,.20), transparent 55%),
-    radial-gradient(1000px 720px at 50% 115%, rgba(147,197,253,.28), transparent 62%),
-    linear-gradient(180deg,#f5fbff 0%,#e6f5ff 44%,#eefbff 100%);
-  background-attachment:fixed;
+  font-family:"Inter","Cairo","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
   color:var(--text); min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
-::selection{ background:rgba(56,189,248,.30); }
+::selection{ background:rgba(11,107,203,.14); color:var(--text); }
 a{ color:inherit; text-decoration:none; }
-.wrap{ max-width:1150px; margin:0 auto; padding:0 22px; }
+.wrap{ max-width:1140px; margin:0 auto; padding:0 24px; }
 
 /* ===== Header ===== */
 header{
   position:sticky; top:0; z-index:50;
-  background:rgba(255,255,255,.62); backdrop-filter:blur(20px) saturate(160%);
-  border-bottom:1px solid rgba(255,255,255,.8);
-  box-shadow:0 10px 30px rgba(12,74,110,.06);
+  background:rgba(247,249,251,.92); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
 }
-.nav{ display:flex; align-items:center; gap:18px; height:64px; }
-.brand{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; }
-.brand .logo{ width:36px; height:36px; border-radius:50%; background:#fff; display:grid; place-items:center;
-  box-shadow:0 5px 16px rgba(220,38,38,.28); overflow:hidden; }
+.nav{ display:flex; align-items:center; gap:20px; height:68px; }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:-.01em; }
+.brand .logo{ width:34px; height:34px; border-radius:8px; background:#fff; display:grid; place-items:center;
+  border:1px solid var(--line); overflow:hidden; }
 .brand .logo img{ width:100%; height:100%; object-fit:cover; }
-.brand em{ font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.nav .links{ display:flex; gap:22px; margin-inline-start:auto; font-size:14px; color:var(--muted); }
+.brand em{ font-style:normal; color:var(--brand); }
+.nav .links{ display:flex; gap:24px; margin-inline-start:auto; font-size:14px; color:var(--muted); font-weight:500; }
+.nav .links a{ transition:color .15s; }
 .nav .links a:hover{ color:var(--text); }
 .nav .cta{ margin-inline-start:8px; }
 .lang-btn{
-  border:1px solid rgba(12,74,110,.14); background:rgba(255,255,255,.55); color:#3d6178;
-  padding:7px 14px; border-radius:999px; cursor:pointer; font-size:13px; font-weight:600;
-  backdrop-filter:blur(10px); transition:background .15s, border-color .15s, color .15s;
+  border:1px solid var(--line); background:#fff; color:var(--muted);
+  padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600;
+  transition:all .15s;
 }
-.lang-btn:hover{ color:var(--text); border-color:rgba(14,165,233,.45); background:rgba(255,255,255,.82); }
+.lang-btn:hover{ color:var(--text); border-color:#cfd7e3; background:#fff; }
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  padding:10px 20px; border-radius:12px; font-weight:700; font-size:14px; cursor:pointer;
-  border:none; transition:transform .12s ease, box-shadow .12s ease, filter .12s;
+  padding:11px 20px; border-radius:10px; font-weight:600; font-size:14px; cursor:pointer;
+  border:1px solid transparent; transition:all .15s ease; line-height:1.2;
 }
-.btn-primary{ position:relative; overflow:hidden;
-  background:var(--water); color:#fff; text-shadow:0 1px 2px rgba(7,89,133,.45);
-  border:1px solid rgba(255,255,255,.55);
-  box-shadow:0 12px 30px rgba(14,165,233,.35), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -6px 14px rgba(2,132,199,.22);
+.btn-primary{
+  background:var(--brand); color:#fff; border-color:var(--brand);
+  box-shadow:0 1px 2px rgba(11,107,203,.2);
 }
-.btn-primary::after{
-  content:""; position:absolute; top:-60%; left:-40%; width:36%; height:220%; transform:rotate(18deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
-  transition:left .55s ease; pointer-events:none;
-}
-.btn-primary:hover::after{ left:120%; }
-.btn-primary:hover{ transform:translateY(-2px); filter:brightness(1.04);
-  box-shadow:0 16px 36px rgba(14,165,233,.42), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 14px rgba(2,132,199,.22); }
-.btn-primary:active{ transform:translateY(0) scale(.99); }
-.btn-ghost{ background:rgba(255,255,255,.62); color:#0b4a6f; border:1px solid rgba(12,74,110,.15);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 8px 20px rgba(12,74,110,.07); }
-.btn-ghost:hover{ background:rgba(255,255,255,.85); border-color:rgba(14,165,233,.4); }
+.btn-primary:hover{ background:#095da9; border-color:#095da9; transform:translateY(-1px); box-shadow:0 4px 12px rgba(11,107,203,.2); }
+.btn-primary:active{ transform:translateY(0); }
+.btn-ghost{ background:#fff; color:var(--text); border-color:var(--line); }
+.btn-ghost:hover{ background:#f8fafc; border-color:#cfd7e3; }
 .menu-toggle{ display:none; margin-inline-start:auto; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer; }
 
 /* ===== Hero ===== */
-.hero{ position:relative; padding:76px 0 40px; text-align:center; }
+.hero{ position:relative; padding:80px 0 48px; text-align:center; background:linear-gradient(180deg,#fff 0%,var(--bg) 100%); }
 .hero .pill{
-  display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted);
-  border:1px solid var(--line); background:var(--card); padding:7px 16px; border-radius:999px; margin-bottom:22px;
+  display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:500; color:var(--muted);
+  border:1px solid var(--line); background:#fff; padding:6px 14px; border-radius:999px; margin-bottom:24px;
 }
-.hero .pill b{ color:#0891b2; font-weight:700; }
-.hero h1{ font-size:clamp(30px,5.4vw,52px); line-height:1.15; font-weight:800; letter-spacing:-.5px; }
-.hero h1 span{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.hero p.sub{ color:var(--muted); font-size:clamp(14px,2.2vw,17.5px); max-width:640px; margin:18px auto 0; line-height:1.75; }
-.hero .actions{ display:flex; gap:12px; justify-content:center; margin-top:30px; flex-wrap:wrap; }
-.hero .stats{ display:flex; gap:34px; justify-content:center; margin-top:44px; flex-wrap:wrap; }
-.stat b{ font-size:24px; display:block; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.stat span{ font-size:12.5px; color:var(--muted); }
+.hero .pill b{ color:var(--brand); font-weight:600; }
+.hero h1{ font-size:clamp(34px,5.5vw,56px); line-height:1.1; font-weight:800; letter-spacing:-.035em; color:#111827; }
+.hero h1 span{ color:var(--brand); background:none; -webkit-background-clip:initial; background-clip:initial; }
+.hero p.sub{ color:var(--muted); font-size:clamp(15px,2vw,18px); max-width:680px; margin:20px auto 0; line-height:1.7; }
+.hero .actions{ display:flex; gap:12px; justify-content:center; margin-top:32px; flex-wrap:wrap; }
+.hero .stats{ display:flex; gap:0; justify-content:center; margin-top:48px; flex-wrap:wrap; border:1px solid var(--line); border-radius:12px; background:#fff; max-width:720px; margin-left:auto; margin-right:auto; overflow:hidden; }
+.stat{ flex:1 1 140px; padding:20px 16px; border-inline-end:1px solid var(--line); }
+.stat:last-child{ border-inline-end:none; }
+.stat b{ font-size:24px; display:block; color:#111827; font-weight:700; letter-spacing:-.02em; background:none; -webkit-background-clip:initial; background-clip:initial; }
+.stat span{ font-size:13px; color:var(--muted); margin-top:2px; display:block; }
 
 /* ===== Sections ===== */
-section{ padding:64px 0; }
-.sec-head{ text-align:center; margin-bottom:42px; }
-.sec-head h2{ font-size:clamp(24px,3.6vw,34px); font-weight:800; }
-.sec-head h2 span{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.sec-head p{ color:var(--muted); margin-top:10px; font-size:15px; }
+section{ padding:72px 0; }
+.sec-head{ text-align:center; margin-bottom:48px; }
+.sec-head h2{ font-size:clamp(26px,3.6vw,36px); font-weight:750; letter-spacing:-.025em; color:#111827; }
+.sec-head h2 span{ color:var(--brand); background:none; -webkit-background-clip:initial; background-clip:initial; }
+.sec-head p{ color:var(--muted); margin-top:12px; font-size:16px; line-height:1.6; max-width:640px; margin-left:auto; margin-right:auto; }
 
 /* Features */
-.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
 .feat{
   background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-  padding:24px 22px; transition:transform .18s ease, border-color .18s;
+  padding:28px 24px; transition:border-color .2s ease, box-shadow .2s ease;
 }
-.feat:hover{ transform:translateY(-4px); border-color:rgba(14,165,233,.4); }
+.feat:hover{ border-color:#cfd7e3; box-shadow:0 4px 16px rgba(16,24,40,.04); }
 .feat .ic{
-  width:44px; height:44px; border-radius:12px; display:grid; place-items:center; margin-bottom:14px;
-  background:linear-gradient(135deg,rgba(125,211,252,.5),rgba(56,189,248,.22)); border:1px solid rgba(14,165,233,.28);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
-  font-size:21px;
+  width:44px; height:44px; border-radius:10px; display:grid; place-items:center; margin-bottom:16px;
+  background:#f0f6ff; color:var(--brand); font-size:20px; border:1px solid #dbeafe;
 }
-.feat h3{ font-size:15.5px; margin-bottom:8px; }
-.feat p{ color:var(--muted); font-size:13.5px; line-height:1.7; }
+.feat h3{ font-size:16px; margin-bottom:8px; font-weight:650; color:#111827; }
+.feat p{ color:var(--muted); font-size:14px; line-height:1.7; }
 
 /* Modules screenshots */
 .shots{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr)); gap:20px; }
 .shot{
   background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
-  transition:transform .2s ease, border-color .2s;
+  transition:box-shadow .2s ease, border-color .2s ease;
 }
-.shot:hover{ transform:translateY(-5px); border-color:rgba(14,165,233,.45); }
-.shot img{ width:100%; display:block; aspect-ratio:1300/820; object-fit:cover; object-position:top left; }
-.shot .cap{ padding:14px 16px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
-.shot .cap b{ color:var(--text); display:block; margin-bottom:3px; font-size:13.5px; }
+.shot:hover{ border-color:#cfd7e3; box-shadow:0 8px 24px rgba(16,24,40,.06); }
+.shot img{ width:100%; display:block; aspect-ratio:1300/820; object-fit:cover; object-position:top left; background:#f1f5f9; }
+.shot .cap{ padding:16px 18px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
+.shot .cap b{ color:#111827; display:block; margin-bottom:2px; font-size:14px; font-weight:600; }
 
 /* Pricing */
-.plans{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; align-items:stretch; }
+.plans{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; align-items:stretch; }
 .plan{
-  position:relative; background:var(--card); border:1px solid var(--line); border-radius:22px;
-  padding:30px 26px; display:flex; flex-direction:column; gap:16px;
+  position:relative; background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:28px 24px; display:flex; flex-direction:column; gap:16px;
 }
-.plan.pop{ border-color:rgba(14,165,233,.45); background:linear-gradient(180deg,rgba(224,247,255,.85),rgba(255,255,255,.55)); box-shadow:0 22px 55px rgba(14,165,233,.20), inset 0 1px 0 rgba(255,255,255,.95); }
-.plan .tag{ position:absolute; top:-13px; inset-inline-start:50%; transform:translateX(-50%);
-  background:var(--water); color:#fff; font-size:11.5px; font-weight:800; padding:5px 14px; border-radius:999px; letter-spacing:.4px;
-  text-shadow:0 1px 2px rgba(7,89,133,.4); box-shadow:0 8px 18px rgba(14,165,233,.35), inset 0 1px 0 rgba(255,255,255,.8); }
-html[dir="rtl"] .plan .tag{ transform:translateX(50%); }
-.plan h3{ font-size:16px; }
-.plan .price{ font-size:38px; font-weight:800; letter-spacing:-1px; }
-.plan .price small{ font-size:14px; color:var(--muted); font-weight:600; letter-spacing:0; }
-.plan ul{ list-style:none; display:flex; flex-direction:column; gap:9px; font-size:13.5px; color:var(--muted); flex:1; }
-.plan ul li{ display:flex; gap:9px; align-items:flex-start; line-height:1.5; }
-.plan ul li::before{ content:"✓"; color:#0f9f6e; font-weight:800; flex-shrink:0; }
+.plan.pop{ border-color:var(--brand); box-shadow:0 0 0 1px var(--brand), 0 8px 24px rgba(11,107,203,.08); }
+.plan .tag{ position:absolute; top:-12px; inset-inline-start:24px; transform:none;
+  background:var(--brand); color:#fff; font-size:12px; font-weight:600; padding:4px 12px; border-radius:999px; letter-spacing:0; }
+html[dir="rtl"] .plan .tag{ transform:none; inset-inline-start:24px; }
+.plan h3{ font-size:16px; font-weight:650; color:#111827; }
+.plan .price{ font-size:36px; font-weight:750; letter-spacing:-.03em; color:#111827; }
+.plan .price small{ font-size:14px; color:var(--muted); font-weight:500; letter-spacing:0; }
+.plan ul{ list-style:none; display:flex; flex-direction:column; gap:10px; font-size:14px; color:var(--muted); flex:1; }
+.plan ul li{ display:flex; gap:10px; align-items:flex-start; line-height:1.5; }
+.plan ul li::before{ content:"✓"; color:#059669; font-weight:700; flex-shrink:0; }
 .plan .btn{ width:100%; }
-.currency{ display:inline-flex; gap:6px; background:rgba(255,255,255,.55); border:1px solid var(--line); border-radius:999px; padding:4px; margin-top:18px; backdrop-filter:blur(12px); }
-.currency button{ border:none; background:transparent; color:var(--muted); font-size:12.5px; font-weight:700; padding:6px 14px; border-radius:999px; cursor:pointer; }
-.currency button.on{ background:var(--water); color:#fff; text-shadow:0 1px 2px rgba(7,89,133,.4);
-  box-shadow:0 8px 18px rgba(14,165,233,.32), inset 0 1px 0 rgba(255,255,255,.85); }
+.currency{ display:inline-flex; gap:4px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:4px; margin-top:20px; }
+.currency button{ border:none; background:transparent; color:var(--muted); font-size:13px; font-weight:600; padding:8px 14px; border-radius:7px; cursor:pointer; }
+.currency button.on{ background:#111827; color:#fff; }
 
 /* FAQ */
-.faq{ max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
-.q{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
-.q button{ width:100%; text-align:start; background:none; border:none; color:var(--text); font-size:14.5px; font-weight:600; padding:16px 18px; cursor:pointer; display:flex; justify-content:space-between; gap:12px; }
-.q .a{ display:none; padding:0 18px 16px; color:var(--muted); font-size:13.5px; line-height:1.75; }
+.faq{ max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+.q{ background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.q button{ width:100%; text-align:start; background:none; border:none; color:#111827; font-size:15px; font-weight:600; padding:18px 20px; cursor:pointer; display:flex; justify-content:space-between; gap:12px; }
+.q .a{ display:none; padding:0 20px 18px; color:var(--muted); font-size:14px; line-height:1.75; }
 .q.open .a{ display:block; }
-.q .chev{ transition:transform .2s; color:var(--muted); }
+.q .chev{ transition:transform .2s; color:#94a3b8; font-size:12px; }
 .q.open .chev{ transform:rotate(180deg); }
 
 /* Checkout modal */
-.overlay{ position:fixed; inset:0; background:rgba(219,239,252,.6); backdrop-filter:blur(10px) saturate(130%); z-index:90;
+.overlay{ position:fixed; inset:0; background:rgba(15,23,42,.45); backdrop-filter:blur(4px); z-index:90;
   display:none; align-items:center; justify-content:center; padding:18px; }
 .overlay.show{ display:flex; }
-.modal{ width:100%; max-width:470px; background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(238,249,255,.88)); border:1px solid rgba(255,255,255,.9); border-radius:22px; padding:26px; box-shadow:0 30px 80px rgba(12,74,110,.24), inset 0 1px 0 #fff; backdrop-filter:blur(24px) saturate(160%); max-height:92vh; overflow:auto; }
+.modal{ width:100%; max-width:470px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:0 20px 60px rgba(15,23,42,.18); max-height:92vh; overflow:auto; }
 .modal h3{ font-size:19px; margin-bottom:6px; }
 .modal .m-sub{ color:var(--muted); font-size:13.5px; margin-bottom:18px; line-height:1.6; }
 .modal label{ display:block; font-size:13px; font-weight:700; margin:12px 0 6px; }
 .modal input, .modal select{
-  width:100%; padding:11px 13px; font-size:14.5px; border-radius:10px; border:1px solid rgba(12,74,110,.16);
-  background:rgba(255,255,255,.78); color:var(--text); outline:none;
+  width:100%; padding:11px 13px; font-size:14px; border-radius:10px; border:1px solid #d1d9e2;
+  background:#fff; color:var(--text); outline:none; transition:border-color .15s, box-shadow .15s;
 }
-.modal input:focus, .modal select:focus{ border-color:#0ea5e9; box-shadow:0 0 0 3px rgba(14,165,233,.16); }
-.modal .order-sum{ background:rgba(255,255,255,.62); border:1px solid var(--line); border-radius:12px; padding:13px 15px; margin:16px 0; display:flex; justify-content:space-between; align-items:center; font-size:14px; }
+.modal input:focus, .modal select:focus{ border-color:var(--brand); box-shadow:0 0 0 3px rgba(11,107,203,.12); }
+.modal .order-sum{ background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:16px 0; display:flex; justify-content:space-between; align-items:center; font-size:14px; }
 .modal .order-sum b{ font-size:17px; }
 .modal .steps{ margin-top:16px; border-top:1px solid var(--line); padding-top:14px; font-size:12.5px; color:var(--muted); line-height:1.8; }
 .modal .close{ position:absolute; top:14px; inset-inline-end:16px; background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer; }
@@ -193,10 +180,9 @@ html[dir="rtl"] .plan .tag{ transform:translateX(50%); }
 .lic-box{ display:none; text-align:center; }
 .lic-box.show{ display:block; }
 .lic-key{
-  font-family:ui-monospace,Consolas,monospace; font-size:15px; letter-spacing:.5px; word-break:break-all;
-  background:linear-gradient(180deg,rgba(224,247,255,.92),rgba(240,250,255,.96)); color:#075985;
-  border:1px solid rgba(14,165,233,.3); border-radius:12px; padding:14px; margin:14px 0;
-  box-shadow:inset 0 1px 0 #fff;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:14px; letter-spacing:.3px; word-break:break-all;
+  background:#f8fafc; color:#0f172a;
+  border:1px solid var(--line); border-radius:10px; padding:14px; margin:14px 0;
 }
 .note{ font-size:12px; color:var(--muted); line-height:1.7; }
 
@@ -211,110 +197,97 @@ footer{ border-top:1px solid var(--line); margin-top:40px; padding:34px 0 44px; 
 .reveal.in{ opacity:1; transform:none; }
 
 /* Hero showcase */
-.hero-showcase{ margin:38px auto 0; max-width:980px; position:relative; }
+.hero-showcase{ margin:48px auto 0; max-width:1000px; position:relative; }
 .hero-showcase .frame{
-  border-radius:22px; overflow:hidden; border:1px solid rgba(255,255,255,.85);
-  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55));
-  box-shadow:0 34px 80px rgba(12,74,110,.22), 0 0 0 1px rgba(255,255,255,.65) inset;
-  transform:perspective(1200px) rotateX(2deg);
+  border-radius:12px; overflow:hidden; border:1px solid var(--line);
+  background:#fff; box-shadow:0 20px 50px rgba(16,24,40,.10), 0 1px 3px rgba(16,24,40,.04);
 }
-.hero-showcase img{ width:100%; display:block; aspect-ratio:1300/820; object-fit:cover; object-position:top left; }
-.hero-showcase::before{
-  content:""; position:absolute; inset:-20% 10% auto; height:60%; z-index:-1;
-  background:radial-gradient(closest-side, rgba(56,189,248,.30), transparent 70%);
-  filter:blur(30px);
-}
+.hero-showcase img{ width:100%; display:block; aspect-ratio:1300/820; object-fit:cover; object-position:top left; background:#f1f5f9; }
+.hero-showcase::before{ display:none; }
 
 /* How it works */
-.steps-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; counter-reset:step; }
+.steps-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; counter-reset:step; }
 .step{
   position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-  padding:22px 20px 22px 22px; overflow:hidden;
+  padding:24px; 
 }
 .step::before{
-  counter-increment:step; content:counter(step);
-  position:absolute; top:14px; inset-inline-end:16px; font-size:34px; font-weight:800; line-height:1;
-  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; opacity:.22;
+  counter-increment:step; content:"0" counter(step);
+  display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px;
+  background:#f0f6ff; color:var(--brand); font-size:13px; font-weight:700; margin-bottom:16px;
 }
-.step .s-ic{ font-size:22px; margin-bottom:10px; }
-.step h3{ font-size:15px; margin-bottom:6px; }
-.step p{ color:var(--muted); font-size:13.5px; line-height:1.7; }
+.step .s-ic{ font-size:20px; margin-bottom:12px; display:none; }
+.step h3{ font-size:15px; margin-bottom:6px; font-weight:650; color:#111827; }
+.step p{ color:var(--muted); font-size:14px; line-height:1.7; }
 
 /* Lightbox */
-.lightbox{ position:fixed; inset:0; z-index:120; background:rgba(226,244,255,.9); backdrop-filter:blur(12px);
+.lightbox{ position:fixed; inset:0; z-index:120; background:rgba(15,23,42,.85);
   display:none; align-items:center; justify-content:center; padding:24px; }
 .lightbox.show{ display:flex; }
-.lightbox img{ max-width:min(1100px,96vw); max-height:86vh; border-radius:16px; border:1px solid rgba(255,255,255,.9); box-shadow:0 30px 90px rgba(12,74,110,.35); }
-.lightbox .lb-cap{ position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:var(--text); font-size:13.5px; background:rgba(255,255,255,.8); padding:8px 14px; border-radius:999px; border:1px solid rgba(12,74,110,.12); max-width:90vw; text-align:center; }
-.lightbox .lb-x{ position:absolute; top:16px; inset-inline-end:18px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(12,74,110,.15); background:rgba(255,255,255,.82); color:var(--text); font-size:20px; cursor:pointer; }
+.lightbox img{ max-width:min(1100px,96vw); max-height:86vh; border-radius:8px; border:1px solid rgba(255,255,255,.1); box-shadow:0 24px 60px rgba(0,0,0,.4); }
+.lightbox .lb-cap{ position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:#fff; font-size:13px; background:rgba(0,0,0,.55); padding:8px 14px; border-radius:8px; max-width:90vw; text-align:center; }
+.lightbox .lb-x{ position:absolute; top:16px; inset-inline-end:18px; width:40px; height:40px; border-radius:8px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.1); color:#fff; font-size:20px; cursor:pointer; }
 
 /* Floating actions */
 .fab-col{ position:fixed; bottom:22px; inset-inline-end:18px; z-index:70; display:flex; flex-direction:column; gap:10px; }
-.fab{ width:52px; height:52px; border-radius:50%; display:grid; place-items:center; cursor:pointer; border:1px solid var(--line);
-  box-shadow:0 14px 30px rgba(12,74,110,.18); transition:transform .15s ease, filter .15s; font-size:22px; color:#fff; }
-.fab:hover{ transform:translateY(-2px); filter:brightness(1.07); }
-.fab-wa{ background:linear-gradient(135deg,#16a34a,#22c55e); box-shadow:0 12px 26px rgba(22,163,74,.30), inset 0 1px 0 rgba(255,255,255,.5); }
-.fab-top{ background:rgba(255,255,255,.72); color:#0b4a6f; border-color:rgba(12,74,110,.14); backdrop-filter:blur(12px); font-size:18px; opacity:0; pointer-events:none; transform:translateY(6px); }
+.fab{ width:50px; height:50px; border-radius:12px; display:grid; place-items:center; cursor:pointer; border:1px solid var(--line);
+  box-shadow:0 4px 12px rgba(16,24,40,.1); transition:transform .15s ease; font-size:20px; color:#fff; }
+.fab:hover{ transform:translateY(-2px); }
+.fab-wa{ background:#16a34a; border-color:#16a34a; }
+.fab-top{ background:#fff; color:#475569; font-size:18px; opacity:0; pointer-events:none; transform:translateY(6px); }
 .fab-top.show{ opacity:1; pointer-events:auto; transform:none; }
 
-.nav .links a.active{ color:var(--text); }
-.nav .links a.active::after{ content:""; display:block; height:2px; margin-top:4px; border-radius:2px; background:var(--grad); }
+.nav .links a.active{ color:var(--brand); font-weight:600; }
+.nav .links a.active::after{ display:none; }
 
 .shot{ cursor:zoom-in; }
 .dl-meta{ color:var(--muted); font-size:12.5px; margin-top:6px; text-align:center; width:100%; }
 
 /* Account & activation */
 .auth-tabs{ display:flex; gap:8px; margin-bottom:14px; }
-.auth-tabs button{ flex:1; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.55); color:var(--muted); font-weight:700; font-size:13.5px; cursor:pointer; }
-.auth-tabs button.on{ background:var(--water); color:#fff; border-color:transparent; text-shadow:0 1px 2px rgba(7,89,133,.4);
-  box-shadow:0 8px 18px rgba(14,165,233,.32), inset 0 1px 0 rgba(255,255,255,.85); }.auth-msg{ font-size:12.5px; margin-top:10px; line-height:1.6; min-height:18px; }
+.auth-tabs button{ flex:1; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--muted); font-weight:600; font-size:13.5px; cursor:pointer; }
+.auth-tabs button.on{ background:#111827; color:#fff; border-color:#111827; }
+.auth-msg{ font-size:12.5px; margin-top:10px; line-height:1.6; min-height:18px; }
 .auth-msg.err{ color:#dc2626; }
-.auth-msg.ok{ color:#047857; }
+.auth-msg.ok{ color:#059669; }
 .acc-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-inline-end:30px; }
-.acc-badge{ font-size:12px; font-weight:800; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); }
-.acc-badge.on{ color:#047857; border-color:rgba(5,150,105,.35); background:rgba(16,185,129,.10); }
-.acc-badge.pend{ color:#b45309; border-color:rgba(217,119,6,.35); background:rgba(251,191,36,.12); }
+.acc-badge{ font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:#f8fafc; }
+.acc-badge.on{ color:#059669; border-color:#a7f3d0; background:#ecfdf5; }
+.acc-badge.pend{ color:#b45309; border-color:#fde68a; background:#fffbeb; }
 .acc-rows{ display:grid; gap:6px; margin:10px 0; font-size:13px; color:var(--muted); }
 .acc-rows b{ color:var(--text); }
-.acc-code{ font-family:ui-monospace,Consolas,monospace; font-size:14px; word-break:break-all; background:linear-gradient(180deg,rgba(224,247,255,.92),rgba(240,250,255,.96)); color:#075985; border:1px solid rgba(14,165,233,.3); border-radius:12px; padding:12px; margin:10px 0; box-shadow:inset 0 1px 0 #fff; }
+.acc-code{ font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:14px; word-break:break-all; background:#f8fafc; color:#0f172a; border:1px solid var(--line); border-radius:10px; padding:12px; margin:10px 0; }
 .acc-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
 .acc-actions .btn{ flex:1; min-width:130px; }
 .admin-list{ display:grid; gap:10px; max-height:320px; overflow:auto; margin-top:10px; }
-.admin-row{ border:1px solid var(--line); border-radius:12px; padding:10px; background:rgba(255,255,255,.55); display:grid; gap:6px; }
+.admin-row{ border:1px solid var(--line); border-radius:10px; padding:12px; background:#fff; display:grid; gap:8px; }
 .admin-row .who{ font-size:12.5px; color:var(--muted); }
 .admin-row .who b{ color:var(--text); }
-.admin-row .fields{ display:grid; grid-template-columns:1fr 140px 125px; gap:6px; }
-.admin-row input, .admin-row select{ padding:8px 10px; font-size:12.5px; border-radius:8px; border:1px solid rgba(12,74,110,.16); background:rgba(255,255,255,.78); color:var(--text); }
+.admin-row .fields{ display:grid; grid-template-columns:1fr 140px 125px; gap:8px; }
+.admin-row input, .admin-row select{ padding:9px 10px; font-size:13px; border-radius:8px; border:1px solid #d1d9e2; background:#fff; color:var(--text); }
 .admin-row .act{ display:flex; justify-content:flex-end; }
-.admin-row .act button{ padding:7px 16px; font-size:12.5px; }
-.admin-row .st{ font-size:11.5px; font-weight:700; }
-.admin-row .st.on{ color:#047857; } .admin-row .st.pend{ color:#b45309; }
-.code-check{ max-width:620px; margin:34px auto 0; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; }
-.code-check h3{ font-size:16px; }
-.code-check p{ color:var(--muted); font-size:13px; margin:6px 0 14px; }
+.admin-row .act button{ padding:8px 16px; font-size:13px; }
+.admin-row .st{ font-size:12px; font-weight:600; }
+.admin-row .st.on{ color:#059669; } .admin-row .st.pend{ color:#b45309; }
+.code-check{ max-width:620px; margin:40px auto 0; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; }
+.code-check h3{ font-size:17px; font-weight:650; color:#111827; }
+.code-check p{ color:var(--muted); font-size:14px; margin:6px 0 16px; }
 .code-row{ display:flex; gap:8px; }
-.code-row input{ flex:1; padding:11px 13px; border-radius:10px; border:1px solid rgba(12,74,110,.16); background:rgba(255,255,255,.78); color:var(--text); outline:none; font-family:ui-monospace,Consolas,monospace; }
-.code-result{ margin-top:10px; font-size:13px; font-weight:700; min-height:18px; }
+.code-row input{ flex:1; padding:11px 13px; border-radius:10px; border:1px solid #d1d9e2; background:#fff; color:var(--text); outline:none; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:14px; }
+.code-result{ margin-top:10px; font-size:13px; font-weight:600; min-height:18px; }
 .acc-sep{ border:none; border-top:1px solid var(--line); margin:14px 0; }
 .chpass{ display:grid; gap:8px; margin-top:8px; }
-.chpass input{ padding:10px 12px; border-radius:10px; border:1px solid rgba(12,74,110,.16); background:rgba(255,255,255,.78); color:var(--text); }
+.chpass input{ padding:10px 12px; border-radius:8px; border:1px solid #d1d9e2; background:#fff; color:var(--text); }
 .modal.wide{ max-width:820px; }
-.acc-link{ display:inline-block; margin-top:10px; color:#0284c7; font-size:12.5px; cursor:pointer; text-decoration:underline; }
+.acc-link{ display:inline-block; margin-top:12px; color:var(--brand); font-size:13px; cursor:pointer; text-decoration:none; }
+.acc-link:hover{ text-decoration:underline; }
 .st-line{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
 
-/* ===== Light glass surfaces ===== */
-.feat,.shot,.plan,.step,.q,.code-check{
-  -webkit-backdrop-filter:var(--glass-blur);
-  backdrop-filter:var(--glass-blur);
-  box-shadow:var(--glass-shadow);
-}
-.hero .pill,.currency,.auth-tabs button,.admin-row{
-  -webkit-backdrop-filter:var(--glass-blur);
-  backdrop-filter:var(--glass-blur);
-}
-input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
+/* ===== Surface polish ===== */
+.feat,.shot,.plan,.step,.q,.code-check{ box-shadow:var(--glass-shadow); }
+input::placeholder, textarea::placeholder{ color:#94a3b8; opacity:1; }
 .code-row input:focus,.admin-row input:focus,.admin-row select:focus,.chpass input:focus{
-  border-color:#0ea5e9; box-shadow:0 0 0 3px rgba(14,165,233,.16);
+  border-color:var(--brand); box-shadow:0 0 0 3px rgba(11,107,203,.12); outline:none;
 }
 
 @media (max-width:760px){
@@ -322,8 +295,8 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
   .nav{ gap:10px; }
   .admin-row .fields{ grid-template-columns:1fr; }
   .nav .links{ display:none; position:absolute; top:64px; inset-inline:0; flex-direction:column;
-    background:rgba(247,252,255,.98); backdrop-filter:blur(20px); border-bottom:1px solid rgba(12,74,110,.12); padding:18px 22px; gap:14px;
-    box-shadow:0 22px 40px rgba(12,74,110,.12); }
+    background:#fff; border-bottom:1px solid var(--line); padding:18px 22px; gap:14px;
+    box-shadow:0 12px 30px rgba(16,24,40,.08); }
   .nav .links.open{ display:flex; }
   .menu-toggle{ display:block; }
   .nav .cta{ display:none; }
@@ -349,7 +322,7 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
-    <button class="lang-btn" id="accBtn" title="My account">👤 <span data-i18n="nav_account">My account</span></button>
+    <button class="lang-btn" id="accBtn" title="My account"><span data-i18n="nav_account">My account</span></button>
     <button class="lang-btn" id="langBtn">العربية</button>
     <a href="#pricing" class="btn btn-primary cta" data-i18n="nav_buy">Buy Now</a>
   </div>
@@ -358,12 +331,12 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
 <!-- HERO -->
 <div class="hero" id="top">
   <div class="wrap">
-    <div class="pill">🔥 <span data-i18n="hero_pill">Trusted by paint & hardware stores</span></div>
-    <h1 data-i18n-html="hero_h1">Run your store like a <span>pro</span></h1>
-    <p class="sub" data-i18n="hero_sub">MKA System is a complete desktop suite for paint, hardware and building-material shops — fast POS, smart inventory, color mixing & cataloging, multi-warehouse, debts, advances, invoices and powerful reports.</p>
+    <div class="pill"><span data-i18n="hero_pill">Desktop POS for modern retailers</span></div>
+    <h1 data-i18n-html="hero_h1">Manage your store with <span>clarity and control</span></h1>
+    <p class="sub" data-i18n="hero_sub">MKA System is a complete Windows desktop suite for retail operations — point of sale, inventory, warehouses, invoices, customer balances, and reporting in one reliable system.</p>
     <div class="actions">
-      <a href="#pricing" class="btn btn-primary" data-i18n="hero_cta1">Get your license</a>
-      <a href="downloads/MKASystem.exe" download class="btn btn-ghost" id="heroDl" data-i18n="download">⬇ Download EXE</a>
+      <a href="#pricing" class="btn btn-primary" data-i18n="hero_cta1">View pricing</a>
+      <a href="downloads/MKASystem.exe" download class="btn btn-ghost" id="heroDl" data-i18n="download">Download for Windows</a>
     </div>
     <div class="stats">
       <div class="stat"><b>18+</b><span data-i18n="stat1">Integrated modules</span></div>
@@ -381,8 +354,8 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
 <section id="features">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n-html="feat_h2">Everything your <span>store</span> needs</h2>
-      <p data-i18n="feat_sub">Built for the daily reality of paint & hardware retailers — offline-first, fast and reliable.</p>
+      <h2 data-i18n-html="feat_h2">Built for <span>daily operations</span></h2>
+      <p data-i18n="feat_sub">A practical desktop system designed for retail workflows, with offline reliability and clear reporting.</p>
     </div>
     <div class="grid" id="featGrid"></div>
   </div>
@@ -392,8 +365,8 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
 <section id="modules">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n-html="mod_h2">Inside the <span>system</span></h2>
-      <p data-i18n="mod_sub">A glimpse of the clean, glassy interface — four themes, Arabic & English.</p>
+      <h2 data-i18n-html="mod_h2">A clear look at the <span>product</span></h2>
+      <p data-i18n="mod_sub">Real screens from the application. Click any screenshot to view it larger.</p>
     </div>
     <div class="shots" id="shotsGrid"></div>
   </div>
@@ -403,8 +376,8 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
 <section id="how">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n-html="how_h2">Get started in <span>minutes</span></h2>
-      <p data-i18n="how_sub">From download to activation — simple and fast.</p>
+      <h2 data-i18n-html="how_h2">Get started in <span>four steps</span></h2>
+      <p data-i18n="how_sub">Download, choose a plan, activate, and start using the system.</p>
     </div>
     <div class="steps-grid" id="stepsGrid"></div>
   </div>
@@ -414,8 +387,8 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n-html="price_h2">Simple <span>subscription</span>, instant activation</h2>
-      <p data-i18n="price_sub">One full edition — pick a duration and pay once. Free EXE download below.</p>
+      <h2 data-i18n-html="price_h2">Simple <span>pricing</span></h2>
+      <p data-i18n="price_sub">One complete edition. Choose the subscription duration that fits your business.</p>
       <div class="currency" id="currencyBar">
         <button data-cur="USD" class="on">USD $</button>
         <button data-cur="EGP">EGP ج.م</button>
@@ -427,7 +400,7 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
     <div id="downloadArea" style="display:flex;gap:14px;align-items:center;justify-content:center;margin-top:34px;flex-wrap:wrap"></div>
     <div class="code-check reveal">
       <h3 data-i18n="code_h">Have an activation code?</h3>
-      <p data-i18n="code_sub">Paste it here to verify it before using it in the app.</p>
+      <p data-i18n="code_sub">Enter it here to verify it before using it in the app.</p>
       <div class="code-row">
         <input id="codeInput" type="text" placeholder="MKA-..." dir="ltr">
         <button class="btn btn-primary" id="codeCheckBtn" data-i18n="code_check">Verify</button>
@@ -442,7 +415,7 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
 <section id="faq">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n-html="faq_h2">Questions & <span>answers</span></h2>
+      <h2 data-i18n-html="faq_h2">Frequently asked <span>questions</span></h2>
     </div>
     <div class="faq" id="faqList"></div>
   </div>
@@ -451,11 +424,11 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap sec-head reveal">
-    <h2 data-i18n-html="contact_h2">Talk to <span>us</span></h2>
-    <p data-i18n="contact_sub">Questions before buying? We reply fast.</p>
+    <h2 data-i18n-html="contact_h2">Contact <span>us</span></h2>
+    <p data-i18n="contact_sub">If you have a question before purchasing, we're here to help.</p>
     <div class="actions" style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
-      <a class="btn btn-primary" href="mailto:mohamedkhaledabdelbaset@gmail.com" data-i18n="contact_mail">✉ Email us</a>
-      <a class="btn btn-ghost" href="https://wa.me/201016901337" target="_blank" rel="noopener" id="waContactBtn" data-i18n="contact_wa">💬 WhatsApp</a>
+      <a class="btn btn-primary" href="mailto:mohamedkhaledabdelbaset@gmail.com" data-i18n="contact_mail">Email us</a>
+      <a class="btn btn-ghost" href="https://wa.me/201016901337" target="_blank" rel="noopener" id="waContactBtn" data-i18n="contact_wa">WhatsApp</a>
     </div>
   </div>
 </section>
@@ -478,7 +451,7 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
 <!-- FLOATING ACTIONS -->
 <div class="fab-col" aria-label="Quick actions">
   <button class="fab fab-top" id="toTop" title="Back to top">↑</button>
-  <a class="fab fab-wa" id="waFab" href="https://wa.me/201016901337" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+  <a class="fab fab-wa" id="waFab" href="https://wa.me/201016901337" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.01 0C5.39 0 .02 5.37.02 11.99c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62a11.95 11.95 0 0 0 5.84 1.49h.01c6.62 0 11.99-5.37 11.99-11.99 0-3.2-1.25-6.22-3.49-8.4ZM12.02 21.85h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.66.96.98-3.57-.24-.37a9.86 9.86 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.86-9.96 9.86Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg></a>
 </div>
 
 <!-- CHECKOUT MODAL -->
@@ -501,7 +474,7 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
         <span id="sumPlan">—</span>
         <b id="sumPrice">$0</b>
       </div>
-      <button class="btn btn-primary" style="width:100%" id="payBtn" data-i18n="co_send">📩 Send order via WhatsApp</button>
+      <button class="btn btn-primary" style="width:100%" id="payBtn" data-i18n="co_send">Send order via WhatsApp</button>
       <div class="steps" data-i18n-html="co_steps">
         1) Your order opens in WhatsApp with all details pre-filled — just press Send.<br>
         2) We confirm and send you the activation key.<br>
@@ -511,11 +484,11 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
     </div>
 
     <div class="lic-box" id="licBox">
-      <h3 data-i18n="lic_h">✅ Order sent!</h3>
-      <p class="m-sub" data-i18n="lic_sub">We received your order on WhatsApp — we will reply shortly with your activation key.</p>
+      <h3 data-i18n="lic_h">Order sent</h3>
+      <p class="m-sub" data-i18n="lic_sub">We received your order on WhatsApp. We'll reply shortly with your activation key.</p>
       <div class="lic-key" id="licKey">—</div>
-      <button class="btn btn-primary" style="width:100%" id="waAgain" data-i18n="lic_wa_again">💬 Open WhatsApp again</button>
-      <a class="btn btn-ghost" style="width:100%;margin-top:10px" href="downloads/MKASystem.exe" download id="licDl" data-i18n="download">⬇ Download EXE</a>
+      <button class="btn btn-primary" style="width:100%" id="waAgain" data-i18n="lic_wa_again">Open WhatsApp again</button>
+      <a class="btn btn-ghost" style="width:100%;margin-top:10px" href="downloads/MKASystem.exe" download id="licDl" data-i18n="download">Download for Windows</a>
       <p class="note" style="margin-top:12px" data-i18n="lic_note">
         Tip: download the app now and install it while you wait — once we send the key, open MKA System → Activation screen → paste it (leave device ID empty for first activation).
       </p>
@@ -575,15 +548,15 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
         <div class="acc-rows" style="margin-bottom:2px"><span data-i18n="acc_your_code">Your activation code</span></div>
         <div class="acc-code" id="accCode" dir="ltr">—</div>
         <div class="acc-actions">
-          <button class="btn btn-ghost" id="copyCodeBtn" data-i18n="acc_copy">📋 Copy code</button>
-          <a class="btn btn-primary" href="downloads/MKASystem.exe" download data-i18n="download">⬇ Download EXE</a>
+          <button class="btn btn-ghost" id="copyCodeBtn" data-i18n="acc_copy">Copy code</button>
+          <a class="btn btn-primary" href="downloads/MKASystem.exe" download data-i18n="download">Download for Windows</a>
         </div>
       </div>
       <!-- كود التعريف (Defining Code) - يكتبه العميل ويظهر للأونر -->
       <div class="acc-rows" style="margin-top:10px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
         <span style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--muted);">كود التعريف (Defining Code)</span>
         <div style="display:flex;gap:6px">
-          <input id="definingCodeInput" type="text" dir="ltr" placeholder="MKA-DC-..." style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid rgba(12,74,110,.16);background:rgba(255,255,255,.78);color:var(--text);font-size:12px;">
+          <input id="definingCodeInput" type="text" dir="ltr" placeholder="MKA-DC-..." style="flex:1;padding:9px 11px;border-radius:8px;border:1px solid #d1d9e2;background:#fff;color:var(--text);font-size:13px;">
           <button class="btn btn-ghost" id="saveDefiningCodeBtn" style="padding:8px 12px;font-size:11px">💾 حفظ</button>
         </div>
         <div class="auth-msg" id="definingCodeMsg" style="margin-top:4px;font-size:11px"></div>
@@ -613,7 +586,7 @@ input::placeholder, textarea::placeholder{ color:#8aa4b5; opacity:1; }
       </div>
       <div id="accPending" style="display:none">
         <p class="m-sub" data-i18n="acc_pending_sub">Your account is waiting for activation. Send us your details on WhatsApp and we will activate it and send your code.</p>
-        <a class="btn btn-primary" style="width:100%" id="accWaBtn" target="_blank" rel="noopener" data-i18n="acc_wa">💬 Send details on WhatsApp</a>
+        <a class="btn btn-primary" style="width:100%" id="accWaBtn" target="_blank" rel="noopener" data-i18n="acc_wa">Send details on WhatsApp</a>
       </div>
       <hr class="acc-sep">
       <div class="chpass">
@@ -663,20 +636,20 @@ const PLAN_FEATS = {
 const OWNER_WA = "201016901337"; /* WhatsApp number that receives orders (international format, no +) */
 const EXE_URL = "downloads/MKASystem.exe";
 const FEATURES = [
-  {ic:"🛒", en:["Lightning-fast POS","Barcode scanning, held orders, F-keys, thermal 80mm receipts."], ar:["كاشير فائق السرعة","مسح باركود، طلبات معلقة، مفاتيح سريعة، إيصالات حرارية 80مم."]},
-  {ic:"📦", en:["Smart inventory","Categories, cost/price tracking, low-stock alerts, instant search."], ar:["مخزون ذكي","تصنيفات، متابعة تكلفة/سعر، تنبيهات نقص، بحث فوري."]},
-  {ic:"🎨", en:["Paint industry tools","Color catalog, color measures, color mixing recipes."], ar:["أدوات صناعة الدهانات","كتالوج ألوان، مقاييس ألوان، وصفات خلط."]},
-  {ic:"🏬", en:["Multi-warehouse","Move stock between warehouses, per-store tracking."], ar:["مخازن متعددة","نقل مخزون بين المخازن ومتابعة لكل محل."]},
-  {ic:"🧾", en:["Invoices & returns","Full sales history, returns & exchange with settlement."], ar:["فواتير ومرتجعات","سجل مبيعات كامل، مرتجعات واستبدال مع تسوية."]},
-  {ic:"📊", en:["Powerful reports","Sales, profits, expenses, debts, dashboard KPIs & charts."], ar:["تقارير قوية","مبيعات، أرباح، مصروفات، ديون، داشبورد ومؤشرات."]},
-  {ic:"👥", en:["Customers & suppliers","Balances, statements, advances tracking."], ar:["عملاء وموردون","أرصدة، كشوف حساب، متابعة سلف."]},
-  {ic:"🔐", en:["Roles & permissions","Admin and cashier accounts with page-level permissions."], ar:["أدوار وصلاحيات","حساب مدير وكاشير مع صلاحيات على مستوى الشاشات."]},
+  {ic:"▣", en:["Point of sale","Fast checkout with barcode support, held orders, keyboard shortcuts, and printable receipts."], ar:["نقطة بيع","بيع سريع مع دعم الباركود، الطلبات المعلقة، اختصارات لوحة المفاتيح، وإيصالات قابلة للطباعة."]},
+  {ic:"▤", en:["Inventory management","Track products, categories, cost and selling prices, with low-stock visibility."], ar:["إدارة المخزون","تتبع المنتجات والتصنيفات والتكلفة وسعر البيع، مع وضوح حالة نقص المخزون."]},
+  {ic:"◫", en:["Color and materials tools","Color catalog, measurements, and mixing recipes for specialized retail workflows."], ar:["أدوات الألوان والخامات","كتالوج ألوان وقياسات ووصفات خلط مناسبة لسير عمل المحلات المتخصصة."]},
+  {ic:"▥", en:["Multi-warehouse","Manage stock across multiple warehouses and move items between locations."], ar:["مخازن متعددة","إدارة المخزون عبر أكثر من مخزن ونقل الأصناف بين المواقع."]},
+  {ic:"▦", en:["Invoices and returns","Complete sales history with returns, exchanges, and settlement handling."], ar:["الفواتير والمرتجعات","سجل مبيعات كامل مع المرتجعات والاستبدال ومعالجة التسويات."]},
+  {ic:"▧", en:["Reports and insights","Sales, profit, expenses, debts, and dashboard metrics in one place."], ar:["تقارير ومؤشرات","المبيعات والأرباح والمصروفات والديون ومؤشرات لوحة التحكم في مكان واحد."]},
+  {ic:"▨", en:["Customers and suppliers","Account balances, statements, and advance payments tracking."], ar:["العملاء والموردون","متابعة الأرصدة وكشوف الحساب والمدفوعات المقدمة."]},
+  {ic:"▩", en:["Users and permissions","Separate admin and cashier access with page-level permissions."], ar:["المستخدمون والصلاحيات","حسابات للمدير والكاشير مع صلاحيات على مستوى الصفحات."]},
 ];
 const STEPS = [
-  {ic:"⬇️", en:["Download & install","Download the free EXE and install it on your Windows PC. The app runs in trial mode until activated."], ar:["حمّل وثبّت","نزّل ملف EXE المجاني وثبّته على جهاز الويندوز. البرنامج يعمل في وضع تجريبي حتى التفعيل."]},
-  {ic:"🛒", en:["Choose a plan & order","Pick a subscription duration and send your order to us on WhatsApp with your details."], ar:["اختر الخطة واطلب","حدد مدة الاشتراك وابعتلنا طلبك على واتساب ببياناتك."]},
-  {ic:"🔑", en:["Activate with your key","We reply with your activation code — paste it in the app's activation screen to unlock it."], ar:["فعّل بالكود","هنرد عليك بكود التفعيل — الصقه في شاشة التفعيل داخل البرنامج."]},
-  {ic:"🚀", en:["Sign in & start","Default sign-in is admin / admin. You can change your username and password anytime from Users Management inside the app."], ar:["سجّل وابدأ","الدخول الافتراضي: admin / admin. تقدر تغيّر اسم المستخدم وكلمة السر في أي وقت من إدارة المستخدمين داخل البرنامج."]},
+  {ic:"1", en:["Download and install","Download the Windows installer and set up the application on your PC. You can evaluate it before activation."], ar:["حمّل وثبّت","نزّل ملف التثبيت لنظام ويندوز وثبّت البرنامج على جهازك. يمكنك تجربته قبل التفعيل."]},
+  {ic:"2", en:["Choose a plan","Select the subscription duration that fits your business and send your order details."], ar:["اختر الخطة","حدد مدة الاشتراك المناسبة لنشاطك وأرسل بيانات الطلب."]},
+  {ic:"3", en:["Activate your license","Receive your activation code and enter it in the application to unlock your subscription."], ar:["فعّل الترخيص","استلم كود التفعيل وأدخله داخل البرنامج لتفعيل الاشتراك."]},
+  {ic:"4", en:["Start working","Sign in with the default credentials, then update your users and permissions from inside the app."], ar:["ابدأ العمل","سجّل الدخول بالبيانات الافتراضية، ثم حدّث المستخدمين والصلاحيات من داخل البرنامج."]},
 ];
 const FAQS = [
   {en:["How does the subscription work?","Choose a duration (1, 3, 6 or 12 months) and pay once — you get an activation key valid for the whole period. The app itself is one single full edition; the subscription only controls how long it stays active."],
@@ -696,96 +669,96 @@ const FAQS = [
 /* ============ i18n ============ */
 const I18N = {
   en:{
-    nav_features:"Features", nav_modules:"Modules", nav_how:"How it works", nav_pricing:"Pricing", nav_faq:"FAQ", nav_contact:"Contact", nav_buy:"Buy Now",
-    hero_pill:"Trusted by stores worldwide", hero_h1:"Run your store like a <span>pro</span>",
-    hero_sub:"MKA System is a complete desktop suite for shops — fast POS, smart inventory, color mixing & cataloging, multi-warehouse, debts, advances, invoices and powerful reports.",
-    hero_cta1:"Get your license", hero_cta2:"Explore modules",
-    stat1:"Integrated modules", stat2:"Languages (AR/EN)", stat3:"UI themes", stat4:"Invoices & items",
-    feat_h2:"Everything your <span>store</span> needs", feat_sub:"Built for the daily reality of retailers — offline-first, fast and reliable.",
-    mod_h2:"Inside the <span>system</span>", mod_sub:"A glimpse of the clean, glassy interface — four themes, Arabic & English. Click any screenshot to enlarge.",
-    how_h2:"Get started in <span>minutes</span>", how_sub:"From download to activation — simple and fast.",
-    price_h2:"Simple <span>subscription</span>, instant activation", price_sub:"One full edition — pick a duration and pay once. Free EXE download below.",
-    faq_h2:"Questions & <span>answers</span>",
-    contact_h2:"Talk to <span>us</span>", contact_sub:"Questions before buying? We reply fast.",
-    contact_mail:"✉ Email us", contact_wa:"💬 WhatsApp",
+    nav_features:"Features", nav_modules:"Modules", nav_how:"How it works", nav_pricing:"Pricing", nav_faq:"FAQ", nav_contact:"Contact", nav_buy:"Get started",
+    hero_pill:"Desktop POS for retail businesses", hero_h1:"Manage your store with <span>clarity and control</span>",
+    hero_sub:"MKA System is a Windows desktop application for daily retail operations — point of sale, inventory, warehouses, invoices, customer balances, and reports in one system.",
+    hero_cta1:"View pricing", hero_cta2:"See modules",
+    stat1:"Integrated modules", stat2:"Languages (AR/EN)", stat3:"Interface themes", stat4:"Invoices and records",
+    feat_h2:"Built for <span>daily operations</span>", feat_sub:"A practical desktop system designed for retail workflows, with offline reliability and clear reporting.",
+    mod_h2:"A clear look at the <span>product</span>", mod_sub:"Real screens from the application. Click any screenshot to view it larger.",
+    how_h2:"Get started in <span>four steps</span>", how_sub:"Download, choose a plan, activate, and start using the system.",
+    price_h2:"Simple <span>pricing</span>", price_sub:"One complete edition. Choose the subscription duration that fits your business.",
+    faq_h2:"Frequently asked <span>questions</span>",
+    contact_h2:"Contact <span>us</span>", contact_sub:"If you have a question before purchasing, we're here to help.",
+    contact_mail:"Email us", contact_wa:"WhatsApp",
     foot_rights:"All rights reserved.", foot_pricing:"Pricing", foot_faq:"FAQ",
-    checkout_h:"Complete your order", checkout_sub:"Enter your details — your order is sent to us on WhatsApp and we reply with your activation key.",
-    co_name:"Full name", co_shop:"Store / business name", co_contact:"WhatsApp number / Email", co_send:"📩 Send order via WhatsApp",
-    co_steps:"1) Your order opens in WhatsApp with all details pre-filled — just press Send.<br>2) We confirm and send you the activation key.<br>3) Paste the key into the app's activation screen — done!",
-    lic_h:"✅ Order sent!", lic_sub:"We received your order on WhatsApp — we will reply shortly with your activation key.",
-    lic_wa_again:"💬 Open WhatsApp again",
-    lic_note:"Tip: download the app now and install it while you wait. Default sign-in: <b>admin / admin</b> — you can change it anytime from Users Management inside the app.",
-    download:"⬇ Download EXE", download_sub:"Free download (~54 MB) — runs in trial mode until activated. Windows desktop.",
+    checkout_h:"Complete your order", checkout_sub:"Enter your details. Your order will be sent to us on WhatsApp and we'll reply with your activation key.",
+    co_name:"Full name", co_shop:"Business name", co_contact:"WhatsApp number or email", co_send:"Send order via WhatsApp",
+    co_steps:"1) Your order opens in WhatsApp with the details pre-filled.<br>2) We confirm your order and send the activation key.<br>3) Enter the key in the application's activation screen.",
+    lic_h:"Order sent", lic_sub:"We received your order on WhatsApp. We'll reply shortly with your activation key.",
+    lic_wa_again:"Open WhatsApp again",
+    lic_note:"You can download and install the application while you wait. Default sign-in: <b>admin / admin</b>. You can change credentials from User Management inside the app.",
+    download:"Download for Windows", download_sub:"Free download (~54 MB). Runs in trial mode until activated. Windows desktop.",
     nav_account:"My account",
-    auth_h:"My account", auth_sub:"Sign in to see your activation code, or create a new account.",
+    auth_h:"My account", auth_sub:"Sign in to view your activation code, or create a new account.",
     auth_login:"Sign in", auth_register:"Create account", auth_username:"Username", auth_password:"Password",
     auth_fullname:"Full name", auth_contact:"WhatsApp number", auth_password2:"Confirm password", auth_create:"Create account",
     auth_reg_note:"After registering, send us your details on WhatsApp so we can activate your account.",
     auth_err_fields:"Please fill in all fields.", auth_err_user:"Username must be 3–24 characters: letters, numbers, dot or underscore only.",
     auth_err_pass:"Password must be at least 6 characters.", auth_err_pass2:"Passwords do not match.",
-    auth_err_taken:"This username is already taken. Try another one.", auth_err_login:"Wrong username or password.",
-    auth_err_confirm:"Account created but needs email confirmation — contact us.", auth_err_generic:"Something went wrong. Try again.",
+    auth_err_taken:"This username is already taken. Try another one.", auth_err_login:"Incorrect username or password.",
+    auth_err_confirm:"Account created but needs email confirmation — contact us.", auth_err_generic:"Something went wrong. Please try again.",
     acc_hello:"Welcome", acc_status_active:"Active", acc_status_pending:"Pending activation", acc_status_expired:"Expired",
     acc_username:"Username", acc_contact:"Contact", acc_plan:"Plan", acc_expires:"Expires", acc_subcode:"Subscription Code",
-    acc_your_code:"Your activation code", acc_copy:"📋 Copy code", acc_copied:"Copied!",
+    acc_your_code:"Your activation code", acc_copy:"Copy code", acc_copied:"Copied",
     acc_pending_sub:"Your account is waiting for activation. Send us your details on WhatsApp and we will activate it and send your code.",
-    acc_wa:"💬 Send details on WhatsApp", acc_change_pass:"Change password", acc_new_pass:"New password",
+    acc_wa:"Send details on WhatsApp", acc_change_pass:"Change password", acc_new_pass:"New password",
     acc_new_pass2:"Confirm new password", acc_save_pass:"Save new password", acc_pass_ok:"Password changed successfully.", acc_logout:"Sign out",
     admin_h:"Admin panel — customers", admin_sub:"Set the activation code and plan for each customer. They will see it when they sign in.",
-    admin_refresh:"Refresh", admin_loading:"Loading customers…", admin_empty:"No customers yet.", admin_saved:"Saved ✓",
+    admin_refresh:"Refresh", admin_loading:"Loading customers…", admin_empty:"No customers yet.", admin_saved:"Saved",
     admin_badge:"ADMIN", admin_wa:"WhatsApp", admin_code_ph:"Activation code", admin_plan_ph:"Plan (e.g. 12 months)", admin_subcode_ph:"Subscription code", admin_save:"Save",
     admin_wa_msg:"Hello {name}, regarding your MKA System subscription activation…",
-    code_h:"Have an activation code?", code_sub:"Paste it here to verify it before using it in the app.", code_check:"Verify",
-    code_empty:"Enter a code first.", code_checking:"Checking…", code_valid:"✅ Valid code", code_invalid:"❌ Invalid or inactive code.",
+    code_h:"Have an activation code?", code_sub:"Enter it here to verify it before using it in the app.", code_check:"Verify",
+    code_empty:"Enter a code first.", code_checking:"Checking…", code_valid:"Valid code", code_invalid:"Invalid or inactive code.",
     code_err:"Could not check the code. Try again.", code_until:"valid until",
     code_reg_link:"Don't have an account? Create one to track your code.",
     co_code:"Activation code (optional)", co_acc_note:"New here? Create an account to track your activation code.",
   },
   ar:{
-    nav_features:"المميزات", nav_modules:"الوحدات", nav_how:"طريقة الاستخدام", nav_pricing:"الأسعار", nav_faq:"الأسئلة", nav_contact:"تواصل", nav_buy:"اشترِ الآن",
-    hero_pill:"موثوق بالمحلات العربية", hero_h1:"أدر محلك <span>باحتراف</span>",
-    hero_sub:"نظام MKA حزمة سطح مكتب متكاملة للمحلات — كاشير سريع، مخزون ذكي، خلط وكتالوج ألوان، مخازن متعددة، ديون وسلف، فواتير وتقارير قوية.",
-    hero_cta1:"احصل على رخصتك", hero_cta2:"استكشف الوحدات",
-    stat1:"وحدة متكاملة", stat2:"لغتان (عربي/إنجليزي)", stat3:"ثيمات واجهة", stat4:"فواتير وأصناف",
-    feat_h2:"كل ما يحتاجه <span>محلك</span>", feat_sub:"مصمم للعمل اليومي للمحلات — يعمل أوفلاين، سريع وموثوق.",
-    mod_h2:"داخل <span>النظام</span>", mod_sub:"لمحة من الواجهة الأنيقة الزجاجية — أربعة ثيمات، عربي وإنجليزي. اضغط على أي صورة لتكبيرها.",
-    how_h2:"ابدأ في <span>دقائق</span>", how_sub:"من التحميل للتفعيل — خطوات بسيطة وسريعة.",
-    price_h2:"اشتراك <span>بسيط</span>، تفعيل فوري", price_sub:"نسخة واحدة كاملة — اختر المدة وادفع مرة واحدة. تحميل EXE مجاني بالأسفل.",
-    faq_h2:"أسئلة <span>وأجوبة</span>",
-    contact_h2:"تواصل <span>معنا</span>", contact_sub:"عندك سؤال قبل الشراء؟ نرد سريعًا.",
-    contact_mail:"✉ راسلنا", contact_wa:"💬 واتساب",
+    nav_features:"المميزات", nav_modules:"الوحدات", nav_how:"طريقة البدء", nav_pricing:"الأسعار", nav_faq:"الأسئلة", nav_contact:"تواصل", nav_buy:"ابدأ الآن",
+    hero_pill:"نظام نقطة بيع لسطح المكتب", hero_h1:"أدر محلك <span>بوضوح وتحكم</span>",
+    hero_sub:"MKA System تطبيق سطح مكتب لنظام ويندوز لإدارة عمليات البيع اليومية — نقطة بيع، مخزون، مخازن، فواتير، أرصدة عملاء، وتقارير في نظام واحد.",
+    hero_cta1:"عرض الأسعار", hero_cta2:"استعراض الوحدات",
+    stat1:"وحدة متكاملة", stat2:"لغتان (عربي/إنجليزي)", stat3:"ثيمات للواجهة", stat4:"فواتير وسجلات",
+    feat_h2:"مصمم <span>للعمل اليومي</span>", feat_sub:"نظام عملي لإدارة البيع بالتجزئة، يعمل بدون إنترنت ويوفر تقارير واضحة.",
+    mod_h2:"نظرة واضحة على <span>النظام</span>", mod_sub:"شاشات حقيقية من البرنامج. اضغط على أي صورة لعرضها بحجم أكبر.",
+    how_h2:"ابدأ في <span>أربع خطوات</span>", how_sub:"حمّل البرنامج، اختر الخطة، فعّل الاشتراك، ثم ابدأ الاستخدام.",
+    price_h2:"أسعار <span>بسيطة</span>", price_sub:"نسخة واحدة كاملة. اختر مدة الاشتراك المناسبة لنشاطك.",
+    faq_h2:"أسئلة <span>شائعة</span>",
+    contact_h2:"تواصل <span>معنا</span>", contact_sub:"إذا كان لديك سؤال قبل الشراء، يسعدنا مساعدتك.",
+    contact_mail:"راسلنا بالبريد", contact_wa:"واتساب",
     foot_rights:"جميع الحقوق محفوظة.", foot_pricing:"الأسعار", foot_faq:"الأسئلة",
-    checkout_h:"أكمل طلبك", checkout_sub:"أدخل بياناتك — طلبك يتبعت لنا على واتساب ونرد عليك بكود التفعيل.",
-    co_name:"الاسم الكامل", co_shop:"اسم المحل / النشاط", co_contact:"رقم واتساب / بريد إلكتروني", co_send:"📩 إرسال الطلب على واتساب",
-    co_steps:"1) طلبك هيفتح في واتساب بالبيانات جاهزة — اضغط إرسال فقط.<br>2) هنأكد لك ونرد بكود التفعيل.<br>3) الصق الكود في شاشة التفعيل داخل البرنامج — خلاص!",
-    lic_h:"✅ تم إرسال طلبك!", lic_sub:"وصلنا طلبك على واتساب — هنرد عليك قريب بكود التفعيل.",
-    lic_wa_again:"💬 فتح واتساب مرة أخرى",
-    lic_note:"نصيحة: نزّل البرنامج الآن وثبّته وانت مستني. بيانات الدخول الافتراضية: <b>admin / admin</b> — وتقدر تغيّرها في أي وقت من «إدارة المستخدمين» داخل البرنامج.",
-    download:"⬇ تحميل EXE", download_sub:"تحميل مجاني (~54 ميجا) — يعمل في وضع تجريبي حتى التفعيل. لسطح مكتب ويندوز.",
+    checkout_h:"إتمام الطلب", checkout_sub:"أدخل بياناتك وسيتم إرسال الطلب عبر واتساب، ثم نرد عليك بكود التفعيل.",
+    co_name:"الاسم الكامل", co_shop:"اسم النشاط التجاري", co_contact:"رقم واتساب أو بريد إلكتروني", co_send:"إرسال الطلب عبر واتساب",
+    co_steps:"1) يفتح الطلب في واتساب بالبيانات جاهزة.<br>2) نؤكد الطلب ونرسل لك كود التفعيل.<br>3) أدخل الكود في شاشة التفعيل داخل البرنامج.",
+    lic_h:"تم إرسال الطلب", lic_sub:"استلمنا طلبك عبر واتساب وسنرد عليك قريبًا بكود التفعيل.",
+    lic_wa_again:"فتح واتساب مرة أخرى",
+    lic_note:"يمكنك تنزيل البرنامج وتثبيته أثناء الانتظار. بيانات الدخول الافتراضية: <b>admin / admin</b>، ويمكنك تغييرها من إدارة المستخدمين داخل البرنامج.",
+    download:"تنزيل للويندوز", download_sub:"تنزيل مجاني (~54 ميجا). يعمل في وضع تجريبي حتى التفعيل. لسطح مكتب ويندوز.",
     nav_account:"حسابي",
-    auth_h:"حسابي", auth_sub:"سجّل الدخول عشان تشوف كود التفعيل، أو اعمل حساب جديد.",
-    auth_login:"تسجيل الدخول", auth_register:"إنشاء حساب", auth_username:"اسم المستخدم", auth_password:"كلمة السر",
-    auth_fullname:"الاسم الكامل", auth_contact:"رقم واتساب", auth_password2:"تأكيد كلمة السر", auth_create:"إنشاء الحساب",
-    auth_reg_note:"بعد التسجيل ابعتلنا بياناتك على واتساب عشان نفعّل حسابك.",
-    auth_err_fields:"املأ كل البيانات أولًا.", auth_err_user:"اسم المستخدم من 3 لـ 24 حرف: حروف إنجليزية أو أرقام أو نقطة أو شرطة سفلية.",
-    auth_err_pass:"كلمة السر 6 أحرف على الأقل.", auth_err_pass2:"كلمتا السر غير متطابقتين.",
-    auth_err_taken:"اسم المستخدم محجوز. جرّب اسم تاني.", auth_err_login:"اسم المستخدم أو كلمة السر غلط.",
-    auth_err_confirm:"تم إنشاء الحساب لكن يحتاج تأكيد إيميل — تواصل معنا.", auth_err_generic:"حصل خطأ. جرّب تاني.",
-    acc_hello:"أهلًا", acc_status_active:"مفعّل", acc_status_pending:"بانتظار التفعيل", acc_status_expired:"منتهي",
+    auth_h:"حسابي", auth_sub:"سجّل الدخول لعرض كود التفعيل، أو أنشئ حسابًا جديدًا.",
+    auth_login:"تسجيل الدخول", auth_register:"إنشاء حساب", auth_username:"اسم المستخدم", auth_password:"كلمة المرور",
+    auth_fullname:"الاسم الكامل", auth_contact:"رقم واتساب", auth_password2:"تأكيد كلمة المرور", auth_create:"إنشاء الحساب",
+    auth_reg_note:"بعد التسجيل، أرسل لنا بياناتك عبر واتساب لتفعيل حسابك.",
+    auth_err_fields:"يرجى إكمال جميع الحقول.", auth_err_user:"اسم المستخدم من 3 إلى 24 حرفًا: حروف إنجليزية أو أرقام أو نقطة أو شرطة سفلية.",
+    auth_err_pass:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.", auth_err_pass2:"كلمتا المرور غير متطابقتين.",
+    auth_err_taken:"اسم المستخدم مستخدم بالفعل. جرّب اسمًا آخر.", auth_err_login:"اسم المستخدم أو كلمة المرور غير صحيحة.",
+    auth_err_confirm:"تم إنشاء الحساب لكنه يحتاج تأكيد بريد إلكتروني — تواصل معنا.", auth_err_generic:"حدث خطأ. حاول مرة أخرى.",
+    acc_hello:"مرحبًا", acc_status_active:"مفعّل", acc_status_pending:"بانتظار التفعيل", acc_status_expired:"منتهي",
     acc_username:"اسم المستخدم", acc_contact:"التواصل", acc_plan:"الخطة", acc_expires:"ينتهي في", acc_subcode:"كود الاشتراك",
-    acc_your_code:"كود التفعيل الخاص بك", acc_copy:"📋 نسخ الكود", acc_copied:"تم النسخ!",
-    acc_pending_sub:"حسابك بانتظار التفعيل. ابعتلنا بياناتك على واتساب وهنفعّله ونبعتلك الكود.",
-    acc_wa:"💬 إرسال البيانات على واتساب", acc_change_pass:"تغيير كلمة السر", acc_new_pass:"كلمة السر الجديدة",
-    acc_new_pass2:"تأكيد كلمة السر الجديدة", acc_save_pass:"حفظ كلمة السر", acc_pass_ok:"تم تغيير كلمة السر بنجاح.", acc_logout:"تسجيل الخروج",
-    admin_h:"لوحة الإدارة — العملاء", admin_sub:"حدد كود التفعيل والخطة لكل عميل. هيشوفها أول ما يسجّل دخول.",
-    admin_refresh:"تحديث", admin_loading:"جاري تحميل العملاء…", admin_empty:"لا يوجد عملاء بعد.", admin_saved:"تم الحفظ ✓",
-    admin_badge:"أدمن", admin_wa:"واتساب", admin_code_ph:"كود التفعيل", admin_plan_ph:"الخطة (مثلاً 12 شهر)", admin_subcode_ph:"كود الاشتراك", admin_save:"حفظ",
+    acc_your_code:"كود التفعيل الخاص بك", acc_copy:"نسخ الكود", acc_copied:"تم النسخ",
+    acc_pending_sub:"حسابك بانتظار التفعيل. أرسل لنا بياناتك عبر واتساب وسنقوم بتفعيله وإرسال الكود.",
+    acc_wa:"إرسال البيانات عبر واتساب", acc_change_pass:"تغيير كلمة المرور", acc_new_pass:"كلمة المرور الجديدة",
+    acc_new_pass2:"تأكيد كلمة المرور الجديدة", acc_save_pass:"حفظ كلمة المرور", acc_pass_ok:"تم تغيير كلمة المرور بنجاح.", acc_logout:"تسجيل الخروج",
+    admin_h:"لوحة الإدارة — العملاء", admin_sub:"حدد كود التفعيل والخطة لكل عميل. سيظهر له الكود عند تسجيل الدخول.",
+    admin_refresh:"تحديث", admin_loading:"جاري تحميل العملاء…", admin_empty:"لا يوجد عملاء بعد.", admin_saved:"تم الحفظ",
+    admin_badge:"مدير", admin_wa:"واتساب", admin_code_ph:"كود التفعيل", admin_plan_ph:"الخطة (مثلاً 12 شهر)", admin_subcode_ph:"كود الاشتراك", admin_save:"حفظ",
     admin_wa_msg:"مرحبًا {name}، بخصوص تفعيل اشتراكك في MKA System…",
-    code_h:"عندك كود تفعيل؟", code_sub:"الصقه هنا للتأكد منه قبل استخدامه في البرنامج.", code_check:"تحقق",
-    code_empty:"اكتب الكود الأول.", code_checking:"جاري التحقق…", code_valid:"✅ كود صحيح", code_invalid:"❌ كود غير صحيح أو غير مفعّل.",
-    code_err:"تعذّر التحقق من الكود. جرّب تاني.", code_until:"صالح حتى",
-    code_reg_link:"معندكش حساب؟ اعمل حساب عشان تتابع كودك.",
-    co_code:"كود التفعيل (اختياري)", co_acc_note:"أول مرة هنا؟ اعمل حساب عشان تتابع كود التفعيل.",
+    code_h:"لديك كود تفعيل؟", code_sub:"أدخل الكود هنا للتحقق منه قبل استخدامه داخل البرنامج.", code_check:"تحقق",
+    code_empty:"أدخل الكود أولًا.", code_checking:"جاري التحقق…", code_valid:"الكود صالح", code_invalid:"الكود غير صالح أو غير مفعّل.",
+    code_err:"تعذّر التحقق من الكود. حاول مرة أخرى.", code_until:"صالح حتى",
+    code_reg_link:"ليس لديك حساب؟ أنشئ حسابًا لمتابعة كود التفعيل.",
+    co_code:"كود التفعيل (اختياري)", co_acc_note:"أول مرة هنا؟ أنشئ حسابًا لمتابعة كود التفعيل.",
   }
 };
 let LANG = localStorage.getItem("mka_lang") || "en";
@@ -1096,7 +1069,7 @@ function renderAdminList(){
     const contact = u.contact || "";
     const digits = contact.replace(/[^\d]/g, "");
     const wa = digits.length >= 8
-      ? `<a class="btn btn-ghost" style="padding:6px 10px;font-size:11.5px" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${encodeURIComponent(t("admin_wa_msg").replace("{name}", u.full_name || u.username))}">💬 ${t("admin_wa")}</a>`
+      ? `<a class="btn btn-ghost" style="padding:6px 10px;font-size:11.5px" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${encodeURIComponent(t("admin_wa_msg").replace("{name}", u.full_name || u.username))}">${t("admin_wa")}</a>`
       : "";
     return `
       <div class="admin-row" data-uid="${escHtml(u.id)}">
@@ -1108,7 +1081,7 @@ function renderAdminList(){
           <div class="who" dir="ltr">${escHtml(contact || "—")}</div>
           <div style="display:flex;gap:6px">${wa}</div>
         </div>
-        ${u.contact ? `<div class="st-line"><div class="who" dir="ltr" style="font-size:11px;color:#54748a">كود التعريف: <b dir="ltr" style="color:var(--text);font-size:12px">${escHtml(parseContact(u.contact).definingCode)}</b></div></div>` : ""}
+        ${u.contact ? `<div class="st-line"><div class="who" dir="ltr" style="font-size:11px;color:var(--muted)">كود التعريف: <b dir="ltr" style="color:var(--text);font-size:12px">${escHtml(parseContact(u.contact).definingCode)}</b></div></div>` : ""}
         <div class="fields">
           <input class="a-code" placeholder="${escHtml(t("admin_code_ph"))}" value="${escHtml(a && a.code || "")}" dir="ltr">
           <input class="a-plan" placeholder="${escHtml(t("admin_plan_ph"))}" value="${escHtml(a && a.plan || "")}">
@@ -1254,9 +1227,9 @@ function selectPlanCard(planId){
   document.querySelectorAll("#subPlanGrid .plan").forEach(c => {
     const match = c.dataset.plan === planId;
     c.classList.toggle("on", match);
-    c.style.borderColor = match ? "#0ea5e9" : "rgba(12,74,110,.12)";
-    c.style.background = match ? "linear-gradient(180deg,rgba(224,247,255,.8),rgba(255,255,255,.5))" : "var(--card)";
-    c.style.boxShadow = match ? "0 0 0 3px rgba(14,165,233,.15)" : "none";
+    c.style.borderColor = match ? "var(--brand)" : "var(--line)";
+    c.style.background = match ? "#f0f6ff" : "#fff";
+    c.style.boxShadow = match ? "0 0 0 1px var(--brand)" : "none";
   });
   byId("subPlanMsg").textContent = "";
 }
